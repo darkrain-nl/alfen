@@ -1,0 +1,119 @@
+# serializer version: 1
+# name: test_selects[select.alf_1000_socket_1_charging_phases-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'one',
+        'three',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('alfen', 'ACE0012345')]>,
+    'disabled_by': None,
+    'domain': 'select',
+    'entity_category': None,
+    'entity_id': 'select.alf_1000_socket_1_charging_phases',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Socket 1 charging phases',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Socket 1 charging phases',
+    'platform': 'alfen',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'charging_phases',
+    'unique_id': 'ACE0012345_socket_1_charging_phases',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_selects[select.alf_1000_socket_1_charging_phases-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'ALF_1000 Socket 1 charging phases',
+      <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'one',
+        'three',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'select.alf_1000_socket_1_charging_phases',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'one',
+  })
+# ---
+# name: test_selects[select.alf_1000_socket_2_charging_phases-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': dict({
+      <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'one',
+        'three',
+      ]),
+    }),
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('alfen', 'ACE0012345')]>,
+    'disabled_by': None,
+    'domain': 'select',
+    'entity_category': None,
+    'entity_id': 'select.alf_1000_socket_2_charging_phases',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Socket 2 charging phases',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Socket 2 charging phases',
+    'platform': 'alfen',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'charging_phases',
+    'unique_id': 'ACE0012345_socket_2_charging_phases',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_selects[select.alf_1000_socket_2_charging_phases-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'ALF_1000 Socket 2 charging phases',
+      <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
+        'one',
+        'three',
+      ]),
+    }),
+    'context': <ANY>,
+    'entity_id': 'select.alf_1000_socket_2_charging_phases',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'three',
+  })
+# ---
