@@ -36,6 +36,22 @@
       ],
       "groupName": "Dev & Test Dependencies",
       "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Pinned to the core modbus integration's requirements in the Home Assistant release under test",
+      "matchPackageNames": [
+        "modbus-connection",
+        "pymodbus",
+        "tmodbus"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Home Assistant runs on Python 3.14",
+      "matchDepNames": [
+        "python"
+      ],
+      "enabled": false
     }
   ]
 }
