@@ -1,7 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Renovate configuration for the Alfen integration",
-  "dependencyDashboard": false,
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "extends": [
     "config:recommended",
     ":separateMajorReleases",
@@ -30,11 +32,15 @@
       "minimumReleaseAge": "3 days"
     },
     {
+      "description": "Lint, type and test tooling; HA and the client library get their own PRs",
       "matchDepTypes": [
-        "dev",
-        "test"
+        "dependency-groups"
       ],
-      "groupName": "Dev & Test Dependencies",
+      "matchPackageNames": [
+        "!alfen-modbus",
+        "!pytest-homeassistant"
+      ],
+      "groupName": "Dev tools",
       "minimumReleaseAge": "3 days"
     },
     {
