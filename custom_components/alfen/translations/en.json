@@ -1,0 +1,98 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Device is already configured",
+            "cannot_connect": "Failed to connect",
+            "no_serial_number": "The charging station did not report a serial number."
+        },
+        "error": {
+            "cannot_connect": "Failed to connect",
+            "unknown": "Unexpected error"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "discovery_confirm": {
+                "description": "Do you want to set up {name} at {host}?"
+            },
+            "user": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "The hostname or IP address of your Alfen charging station."
+                },
+                "description": "Modbus must be enabled on the charging station first, in the ACE Service Installer under Allow reading."
+            }
+        }
+    },
+    "entity": {
+        "number": {
+            "max_current": {
+                "name": "Socket {socket} max current"
+            },
+            "scn_max_current_l1": {
+                "name": "Smart Charging Network L1 max current"
+            },
+            "scn_max_current_l2": {
+                "name": "Smart Charging Network L2 max current"
+            },
+            "scn_max_current_l3": {
+                "name": "Smart Charging Network L3 max current"
+            }
+        },
+        "select": {
+            "charging_phases": {
+                "name": "Socket {socket} charging phases",
+                "state": {
+                    "one": "1 phase",
+                    "three": "3 phases"
+                }
+            }
+        },
+        "sensor": {
+            "energy_delivered": {
+                "name": "Socket {socket} energy"
+            },
+            "mode_3_state": {
+                "name": "Socket {socket} Mode 3 state",
+                "state": {
+                    "a": "No vehicle",
+                    "b1": "Vehicle connected",
+                    "b2": "Vehicle connected, ready",
+                    "c1": "Vehicle waiting to charge",
+                    "c2": "Charging",
+                    "d1": "Vehicle waiting to charge with ventilation",
+                    "d2": "Charging with ventilation",
+                    "e": "No power",
+                    "f": "Error"
+                }
+            },
+            "real_power": {
+                "name": "Socket {socket} power"
+            }
+        }
+    },
+    "exceptions": {
+        "charging_phases_write_failed": {
+            "message": "The charging station did not accept the charging phases."
+        },
+        "different_station": {
+            "message": "A different charging station now answers at this address. Remove this entry and add the station again."
+        },
+        "invalid_max_current": {
+            "message": "The max current must be 0 A, which pauses charging, or at least {min} A."
+        },
+        "modbus_error": {
+            "message": "The charging station answered with a Modbus error."
+        },
+        "no_component_answered": {
+            "message": "The charging station accepted the connection but answered nothing."
+        },
+        "station_unreachable": {
+            "message": "The charging station is not reachable."
+        },
+        "write_failed": {
+            "message": "The charging station did not accept the max current. Home Assistant sends it again on the next poll."
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "select": {
+      "charging_phases": {
+        "default": "mdi:sine-wave"
+      }
+    }
+  }
+}
