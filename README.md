@@ -23,7 +23,7 @@ the integration is installed, or can be added by host.
 
 ## Requirements
 
-- Home Assistant 2026.11 or newer.
+- Home Assistant 2026.12 or newer.
 - Modbus TCP switched on in ACE Service Installer: Active Load Balancing
   licensed and enabled with "Energy Management System" as its data
   source, plus "Allow reading" and, for the controls, "Allow writing
@@ -41,3 +41,11 @@ integration from **Settings > Devices & services**.
 
 Manual install: copy `custom_components/alfen` into your configuration
 directory's `custom_components` folder and restart.
+
+## Development
+
+```shell
+uv sync
+uv run pytest
+uv run ruff check . && uv run ruff format --check . && uv run mypy
+```
