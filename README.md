@@ -57,9 +57,18 @@ waits for one that never arrives charges at its safe current.
 
 ## Installation
 
-Add this repository to HACS as a custom repository of type
-"Integration", install **Alfen**, restart Home Assistant and add the
-integration from **Settings > Devices & services**.
+Install Alfen from the Home Assistant Marketplace:
+
+1. [Open Alfen in your Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=darkrain-nl&repository=alfen&category=integration).
+   Alfen is not in the Marketplace catalog yet, so this adds it as a
+   custom repository, which needs GitHub connected to the Marketplace.
+2. Alfen only has pre-releases so far: select **Include pre-releases**
+   in its menu first, then **Install**.
+3. Set it up from the step the Marketplace offers, or add the
+   integration from **Settings > Devices & services**.
+
+An update takes effect after a restart; Home Assistant asks for one
+under **Settings > Repairs**.
 
 Manual install: copy `custom_components/alfen` into your configuration
 directory's `custom_components` folder and restart.
@@ -245,3 +254,5 @@ uv sync
 uv run pytest
 uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
+
+See [RELEASING.md](RELEASING.md) for how to publish a release.
