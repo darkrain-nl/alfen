@@ -13,11 +13,11 @@ from syrupy.assertion import SnapshotAssertion
 
 from custom_components.alfen.coordinator import SCAN_INTERVAL
 from homeassistant.components.select import (
-    ATTR_OPTION,
     DOMAIN as SELECT_DOMAIN,
-    SERVICE_SELECT_OPTION,
+    SelectService,
+    SelectServiceArgument,
 )
-from homeassistant.const import ATTR_ENTITY_ID, STATE_UNKNOWN, Platform
+from homeassistant.const import STATE_UNKNOWN, Platform, TargetKey
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
@@ -34,8 +34,8 @@ def platforms() -> list[Platform]:
 async def _select(hass: HomeAssistant, option: str) -> None:
     await hass.services.async_call(
         SELECT_DOMAIN,
-        SERVICE_SELECT_OPTION,
-        {ATTR_ENTITY_ID: SOCKET_1, ATTR_OPTION: option},
+        SelectService.SELECT_OPTION,
+        {TargetKey.ENTITY_ID: SOCKET_1, SelectServiceArgument.OPTION: option},
         blocking=True,
     )
 
