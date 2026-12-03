@@ -55,6 +55,7 @@ station refuses the max current numbers. Only turn on the max current
 settings if Home Assistant will keep a max current set: a station that
 waits for one that never arrives charges at its safe current.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 Install Alfen from the Home Assistant Marketplace:
@@ -72,6 +73,7 @@ under **Settings > Repairs**.
 
 Manual install: copy `custom_components/alfen` into your configuration
 directory's `custom_components` folder and restart.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
