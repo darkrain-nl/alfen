@@ -21,15 +21,15 @@ from . import MOCK_NAME, MOCK_SERIAL, MOCK_USER_INPUT
 
 pytestmark = pytest.mark.usefixtures("mock_setup_entry", "mock_temporary_unit")
 
-# The record of the guide's example station (4.6); H1 checks a real one.
+# Shaped like a real station's record, which is lowercase.
 ZEROCONF_DISCOVERY = ZeroconfServiceInfo(
     ip_address=ip_address("192.168.1.60"),
     ip_addresses=[ip_address("192.168.1.60")],
-    hostname="NG920-61001-ACE0012345.local.",
-    name="NG920-61001-ACE0012345._alfen._tcp.local.",
-    port=80,
+    hostname="ng920-61001-ace0012345.local.",
+    name="ng920-61001-ace0012345._alfen._tcp.local.",
+    port=443,
     type="_alfen._tcp.local.",
-    properties={"identifier": "ALF_1000"},
+    properties={"Identity": "ALF_1000", "FWVersion": "7.4.6-4416"},
 )
 # The same station, with its serial only in a TXT property.
 SERIAL_IN_PROPERTY = replace(
