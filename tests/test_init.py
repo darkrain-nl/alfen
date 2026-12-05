@@ -5,21 +5,28 @@ import logging
 from freezegun.api import FrozenDateTimeFactory
 from modbus_connection import (
     IllegalDataAddressError,
+    IllegalDataValueError,
     ModbusConnectionError,
     ModbusError,
     ModbusTimeoutError,
 )
 from modbus_connection.mock import MockModbusConnection
 import pytest
-from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
+from pytest_homeassistant.common import (
+    MockConfigEntry,
+    async_fire_time_changed,
+    snapshot_platform,
+)
+from syrupy.assertion import SnapshotAssertion
 
+from custom_components.alfen import PLATFORMS
 from custom_components.alfen.const import DOMAIN
 from custom_components.alfen.coordinator import SCAN_INTERVAL
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 
-from . import MOCK_SERIAL
+from . import MOCK_SERIAL, MOCK_USER_INPUT
 
 
 async def test_setup_and_unload_entry(
@@ -133,3 +140,29 @@ async def test_no_component_answered(
     await hass.async_block_till_done(wait_background_tasks=True)
 
     assert "accepted the connection but answered nothing" in caplog.text
+
+
+@pytest.mark.parametrize("platforms", [[platform] for platform in PLATFORMS])
+@pytest.mark.parametrize("station_fixture", ["station_single.json"])
+@pytest.mark.usefixtures("entity_registry_enabled_by_default", "mock_get_unit")
+async def test_real_station(
+    hass: HomeAssistant,
+    entity_registry: er.EntityRegistry,
+    snapshot: SnapshotAssertion,
+    mock_connection: MockModbusConnection,
+) -> None:
+    """Test a dump of a real NG910 that refuses the SCN registers."""
+    mock_connection.for_unit(200).fail_read(1400, IllegalDataValueError())
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="ACE0487581",
+        data=MOCK_USER_INPUT,
+        title="Laadpaal-1",
+    )
+    entry.add_to_hass(hass)
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.LOADED
+    await snapshot_platform(hass, entity_registry, snapshot, entry.entry_id)
