@@ -112,6 +112,15 @@ Diagnostic sensors:
 - **Active max current**: the most current the whole station may draw
   now.
 
+### Binary sensors
+
+Both are diagnostic:
+
+- **Backoffice connection**: whether the station is connected to an OCPP
+  backoffice, such as a charge point operator or a platform for
+  emission reduction units (ERE).
+- **Socket 1 operative**: whether the socket is available for charging.
+
 In automations, use the state value rather than the name shown in the UI:
 
 | Value | Shown as |
