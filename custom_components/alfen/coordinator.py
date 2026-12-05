@@ -10,6 +10,7 @@ from alfen_modbus import (
     Pollable,
     PollReport,
     Socket,
+    StationStatus,
 )
 from modbus_connection import ModbusConnectionError, ModbusError, ModbusTimeoutError
 from propcache.api import cached_property
@@ -68,8 +69,8 @@ class AlfenDataUpdateCoordinator(DataUpdateCoordinator[PollReport]):
 
     @property
     def _polled(self) -> list[Pollable]:
-        """The sub-systems with entities: the sockets and a served SCN."""
-        polled: list[Pollable] = [*self.device.sockets]
+        """The sub-systems with entities."""
+        polled: list[Pollable] = [self.device.status, *self.device.sockets]
         if self.device.scn is not None:
             polled.append(self.device.scn)
         return polled
@@ -94,18 +95,16 @@ class AlfenDataUpdateCoordinator(DataUpdateCoordinator[PollReport]):
                 translation_domain=DOMAIN,
                 translation_key="modbus_error",
             ) from err
-        for socket in self.device.sockets:
-            if socket in report.failed and socket not in self._failing:
+        for component in self._polled:
+            if component in report.failed and component not in self._failing:
                 _LOGGER.warning(
-                    "%s: socket %s failed to refresh, its sensors are unavailable: %s",
+                    "%s: %s failed to refresh, its entities are unavailable: %s",
                     self.name,
-                    socket.number,
-                    report.failed[socket],
+                    _label(component),
+                    report.failed[component],
                 )
-            elif socket in report.updated and socket in self._failing:
-                _LOGGER.info(
-                    "%s: socket %s is available again", self.name, socket.number
-                )
+            elif component in report.updated and component in self._failing:
+                _LOGGER.info("%s: %s is available again", self.name, _label(component))
         for component in report.setpoint_taken_over:
             _LOGGER.warning(
                 "%s: another Modbus client changed the max current of %s, "
@@ -132,7 +131,9 @@ class AlfenDataUpdateCoordinator(DataUpdateCoordinator[PollReport]):
 
 
 def _label(component: Pollable) -> str:
-    """Name a sub-system holding a max current, for the log."""
+    """Name a sub-system, for the log."""
     if isinstance(component, Socket):
         return f"socket {component.number}"
+    if isinstance(component, StationStatus):
+        return "the station status"
     return "the Smart Charging Network"

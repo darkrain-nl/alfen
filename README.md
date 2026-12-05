@@ -96,6 +96,21 @@ set for **Socket 1** and a set for **Socket 2**.
 - **Socket 1 energy**: the total energy the socket has delivered, in kWh.
   This counter only increases.
 - **Socket 1 Mode 3 state**: the charging state, as defined by IEC 61851.
+- **Socket 1 current L1/L2/L3**: the current the car draws on each
+  phase.
+- **Socket 1 applied max current**: the max current the station applies
+  now, with all its limits taken together.
+
+Diagnostic sensors:
+
+- **Socket 1 safe current**: what the station charges with when no max
+  current is held, as set in ACE Service Installer.
+- **Socket 1 voltage L1/L2/L3**: the voltage on each phase. Disabled by
+  default.
+- **Board temperature**: the temperature of the station's board, not of
+  its surroundings.
+- **Active max current**: the most current the whole station may draw
+  now.
 
 In automations, use the state value rather than the name shown in the UI:
 

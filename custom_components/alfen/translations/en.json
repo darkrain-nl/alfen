@@ -50,6 +50,24 @@
             }
         },
         "sensor": {
+            "active_max_current": {
+                "name": "Active max current"
+            },
+            "actual_max_current": {
+                "name": "Socket {socket} applied max current"
+            },
+            "board_temperature": {
+                "name": "Board temperature"
+            },
+            "current_l1": {
+                "name": "Socket {socket} current L1"
+            },
+            "current_l2": {
+                "name": "Socket {socket} current L2"
+            },
+            "current_l3": {
+                "name": "Socket {socket} current L3"
+            },
             "energy_delivered": {
                 "name": "Socket {socket} energy"
             },
@@ -69,6 +87,18 @@
             },
             "real_power": {
                 "name": "Socket {socket} power"
+            },
+            "safe_current": {
+                "name": "Socket {socket} safe current"
+            },
+            "voltage_l1": {
+                "name": "Socket {socket} voltage L1"
+            },
+            "voltage_l2": {
+                "name": "Socket {socket} voltage L2"
+            },
+            "voltage_l3": {
+                "name": "Socket {socket} voltage L3"
             }
         }
     },
