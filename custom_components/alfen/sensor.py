@@ -50,6 +50,7 @@ SOCKET_SENSORS: tuple[AlfenSocketSensorEntityDescription, ...] = (
         translation_key="real_power",
         device_class=SensorDeviceClass.POWER,
         native_unit_of_measurement=UnitOfPower.WATT,
+        suggested_display_precision=0,
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda socket: socket.meter.real_power_sum,
     ),
