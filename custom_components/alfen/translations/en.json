@@ -26,6 +26,18 @@
         }
     },
     "entity": {
+        "binary_sensor": {
+            "backoffice_connected": {
+                "name": "Backoffice connection"
+            },
+            "operative": {
+                "name": "Socket {socket} operative",
+                "state": {
+                    "off": "Inoperative",
+                    "on": "Operative"
+                }
+            }
+        },
         "number": {
             "max_current": {
                 "name": "Socket {socket} max current"

@@ -13,7 +13,12 @@ from homeassistant.exceptions import ConfigEntryError
 from .const import DOMAIN
 from .coordinator import AlfenConfigEntry, AlfenDataUpdateCoordinator
 
-PLATFORMS: list[Platform] = [Platform.NUMBER, Platform.SELECT, Platform.SENSOR]
+PLATFORMS: list[Platform] = [
+    Platform.BINARY_SENSOR,
+    Platform.NUMBER,
+    Platform.SELECT,
+    Platform.SENSOR,
+]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: AlfenConfigEntry) -> None:
