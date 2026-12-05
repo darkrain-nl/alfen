@@ -11,7 +11,7 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/darkrain-nl/alfen/issues",
   "loggers": ["alfen_modbus", "modbus_connection", "tmodbus"],
-  "requirements": ["alfen-modbus==0.1.0a2"],
+  "requirements": ["alfen-modbus==0.1.0"],
   "version": "0.1.0a2",
   "zeroconf": ["_alfen._tcp.local."]
 }
