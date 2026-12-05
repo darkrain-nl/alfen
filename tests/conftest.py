@@ -52,10 +52,16 @@ def mock_setup_entry() -> Generator[AsyncMock]:
 
 
 @pytest.fixture
-def mock_connection() -> MockModbusConnection:
-    """A dual-socket station on a mock Modbus connection."""
+def station_fixture() -> str:
+    """The station dump to load; a synthetic dual-socket one by default."""
+    return "station.json"
+
+
+@pytest.fixture
+def mock_connection(station_fixture: str) -> MockModbusConnection:
+    """A station on a mock Modbus connection."""
     connection = MockModbusConnection()
-    for unit_id, raw in load_json_object_fixture("station.json", DOMAIN).items():
+    for unit_id, raw in load_json_object_fixture(station_fixture, DOMAIN).items():
         unit = connection.for_unit(int(unit_id))
         unit.load_raw(raw)
         unit.on_write(partial(_restart_valid_time, unit))
