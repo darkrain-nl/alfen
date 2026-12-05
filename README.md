@@ -272,6 +272,13 @@ than the one that was added, for example after it was replaced or its IP
 address went to another station. Remove the integration entry and add
 the station again.
 
+### Reporting an issue
+
+Download the diagnostics from the integration entry's menu and attach
+them to your issue. They hold every register the station serves, read
+fresh, and the max currents Home Assistant holds. The host and serial
+number are left out.
+
 ## Removing the integration
 
 Remove it from **Settings > Devices & services** like any other
