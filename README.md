@@ -6,9 +6,6 @@ built on [alfen-modbus](https://github.com/darkrain-nl/alfen-modbus). The
 station is read and controlled directly over your local network, with no
 cloud account or backoffice involved.
 
-> Alpha. The register map has not been fully checked against a live
-> station yet; entities and options may still change.
-
 ## Use cases
 
 - Put EV charging on the [Energy dashboard](https://www.home-assistant.io/docs/energy/):
@@ -43,10 +40,11 @@ from Alfen):
 | License key | Contains the Active Load Balancing license | Everything |
 | Active Load Balancing | On | Everything |
 | Data Source | Energy Management System | Everything |
-| Protocol | Modbus TCP/IP | Everything |
+| Protocol Selection | Modbus TCP/IP | Everything |
 | Allow reading | On (off by default) | Everything |
 | Allow writing maximum currents | On (off by default) | Max current numbers |
 | Enable sockets | On | Socket max current |
+| Allow single-/multiphase charging | On | Charging phases |
 | Enable Smart Charging Network | On | Smart Charging Network max currents |
 | Validity time | Leave at 60 s, or keep it well over 20 s | Max current numbers |
 
@@ -63,8 +61,7 @@ Install Alfen from the Home Assistant Marketplace:
 1. [Open Alfen in your Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=darkrain-nl&repository=alfen&category=integration).
    Alfen is not in the Marketplace catalog yet, so this adds it as a
    custom repository, which needs GitHub connected to the Marketplace.
-2. Alfen only has pre-releases so far: select **Include pre-releases**
-   in its menu first, then **Install**.
+2. Select **Install**.
 3. Set it up from the step the Marketplace offers, or add the
    integration from **Settings > Devices & services**.
 
@@ -118,7 +115,7 @@ In automations, use the state value rather than the name shown in the UI:
 
 - **Socket 1 max current** (number): the most current the socket may
   charge with, 0 to 32 A. Use 0 A to pause charging; anything else must
-  be at least 6 A. The station caps a value at its installation limit.
+  be at least 6 A.
 - **Socket 1 charging phases** (select): charge on 1 phase or 3 phases.
 - **Smart Charging Network L1/L2/L3 max current** (number): only when the
   station is part of a Smart Charging Network. Each phase is set on its
