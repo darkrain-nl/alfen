@@ -42,6 +42,7 @@ from Alfen):
 | Data Source | Energy Management System | Everything |
 | Protocol Selection | Modbus TCP/IP | Everything |
 | Allow single-/multiphase charging | On | Charging phases |
+| Mode (TCP/IP EMS) | Socket, or SCN for a Smart Charging Network | Max current numbers |
 | Validity time (TCP/IP EMS) | Leave at 60 s, or keep it well over 20 s | Max current numbers |
 
 Firmware 7.4.6 has no separate settings to allow reading or writing: with
@@ -54,6 +55,9 @@ station has them.
 With Energy Management System as the data source, the station charges at
 its safe current whenever no max current is held, for example while
 Home Assistant is not running.
+
+Without a Smart Charging Network license the station sets Mode to Socket
+itself.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
