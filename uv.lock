@@ -248,7 +248,7 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "alfen-modbus", specifier = "==0.1.0" },
+    { name = "alfen-modbus", specifier = "==0.2.0" },
     { name = "modbus-connection", extras = ["tmodbus"], specifier = "==4.12.8" },
     { name = "mypy", specifier = ">=1.11" },
     { name = "pymodbus", specifier = "==3.13.1" },
@@ -260,14 +260,14 @@ dev = [
 
 [[package]]
 name = "alfen-modbus"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "modbus-connection", extra = ["tmodbus"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ea/9c/56f1202988e86be169cf65b8630009ea4170a0bc42d04a03354e8aa32eb3/alfen_modbus-0.1.0.tar.gz", hash = "sha256:43cdcc260e8c45ca513e60a9bde08d87eb141ed88d01f6a09ec2a5f1bbeeffb0", size = 65129, upload-time = "2026-12-05T12:53:59.53Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/0e/241e4d94a8f9824e3512ec36917541e3016cfe154bdea575317322ae1bea/alfen_modbus-0.2.0.tar.gz", hash = "sha256:11962704aab555b168db9312392ba8a3d4fdbcbfb0c1e809234b4e33b2fdd7cc", size = 67134, upload-time = "2026-12-05T16:11:45.95Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/20/e8dc7e636cde5dd87ca334f6f007fd8a35a0b1658ccdd01552fbdf80cbe6/alfen_modbus-0.1.0-py3-none-any.whl", hash = "sha256:9b33ab74fcbac3bd01113a8a7592d498ad3dda3f988627f7660d3f0dc1f336c7", size = 20033, upload-time = "2026-12-05T12:53:58.552Z" },
+    { url = "https://files.pythonhosted.org/packages/04/47/2e411edb30ce4dcc4a322184765da5eed3365b5b7df56cbd978f89f3e808/alfen_modbus-0.2.0-py3-none-any.whl", hash = "sha256:ea174baf7b03cf6c8835a531123e9087c87199e3f6ceaf603d8f6bd2d6c5a2cc", size = 21191, upload-time = "2026-12-05T16:11:44.891Z" },
 ]
 
 [[package]]
