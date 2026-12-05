@@ -37,3 +37,16 @@ class AlfenSocketEntity(AlfenEntity):
     def available(self) -> bool:
         """Whether this entity's socket answered the last poll."""
         return super().available and self._socket in self.coordinator.data.updated
+
+
+class AlfenStationEntity(AlfenEntity):
+    """Defines a base Alfen station entity."""
+
+    @property
+    @override
+    def available(self) -> bool:
+        """Whether the station status answered the last poll."""
+        return (
+            super().available
+            and self.coordinator.device.status in self.coordinator.data.updated
+        )
