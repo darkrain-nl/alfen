@@ -22,15 +22,15 @@ _LOGGER = logging.getLogger(__name__)
 
 STEP_USER_DATA_SCHEMA = probatio.Schema({probatio.Required(CONF_HOST): TextSelector()})
 
-# The mDNS record names the model and serial, as NG920-61001-ACE0012345.
-SERIAL_IN_RECORD = re.compile(r"\bACE\d+\b")
+# The mDNS record names model and serial, as ng910-60127-ace0487581.
+SERIAL_IN_RECORD = re.compile(r"\bACE\d+\b", re.IGNORECASE)
 
 
 def _serial_from_record(discovery_info: ZeroconfServiceInfo) -> str | None:
     """Find the serial number in an mDNS record, without connecting."""
     for text in (discovery_info.name, *map(str, discovery_info.properties.values())):
         if match := SERIAL_IN_RECORD.search(text):
-            return match.group()
+            return match.group().upper()
     return None
 
 
