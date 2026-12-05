@@ -237,3 +237,64 @@ async def test_zeroconf_no_serial_number(
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "no_serial_number"
+
+
+async def test_reconfigure_flow(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """Test the station's host can be changed."""
+    mock_config_entry.add_to_hass(hass)
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "reconfigure"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: "192.168.1.61"}
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert mock_config_entry.data == {CONF_HOST: "192.168.1.61"}
+
+
+async def test_reconfigure_flow_errors(
+    hass: HomeAssistant,
+    mock_connection: MockModbusConnection,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Test a failed probe shows an error and the reconfigure recovers."""
+    mock_config_entry.add_to_hass(hass)
+    mock_connection.for_unit(200).fail_requests(ModbusTimeoutError("no answer"))
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: "192.168.1.61"}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "cannot_connect"}
+
+    mock_connection.for_unit(200).fail_requests(None)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: "192.168.1.61"}
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+
+
+async def test_reconfigure_different_station(
+    hass: HomeAssistant,
+    mock_connection: MockModbusConnection,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Test another station at the new host aborts the reconfigure."""
+    mock_config_entry.add_to_hass(hass)
+    mock_connection.for_unit(200).holding[157] = int.from_bytes(b"XY")
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: "192.168.1.61"}
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "different_station"
+    assert mock_config_entry.data == MOCK_USER_INPUT

@@ -3,7 +3,9 @@
         "abort": {
             "already_configured": "Device is already configured",
             "cannot_connect": "Failed to connect",
-            "no_serial_number": "The charging station did not report a serial number."
+            "different_station": "A different charging station answers at this address.",
+            "no_serial_number": "The charging station did not report a serial number.",
+            "reconfigure_successful": "Re-configuration was successful"
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -14,6 +16,15 @@
             "discovery_confirm": {
                 "description": "Do you want to set up {name} at {host}?"
             },
+            "reconfigure": {
+                "data": {
+                    "host": "Host"
+                },
+                "data_description": {
+                    "host": "The new hostname or IP address of your Alfen charging station."
+                },
+                "description": "Change the address of the charging station."
+            },
             "user": {
                 "data": {
                     "host": "Host"
@@ -21,7 +32,7 @@
                 "data_description": {
                     "host": "The hostname or IP address of your Alfen charging station."
                 },
-                "description": "Modbus must be enabled on the charging station first, in the ACE Service Installer under Allow reading."
+                "description": "In the ACE Service Installer, set the Data Source to Energy Management System first, so the station answers Modbus."
             }
         }
     },

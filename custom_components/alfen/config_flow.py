@@ -60,26 +60,58 @@ class AlfenConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Handle a flow initialized by the user."""
         errors: dict[str, str] = {}
-        if user_input is not None:
-            try:
-                identity = await _async_identify(self.hass, user_input)
-            except ModbusError, HomeAssistantError:
-                errors["base"] = "cannot_connect"
-            except Exception:
-                _LOGGER.exception("Unexpected exception")
-                errors["base"] = "unknown"
-            else:
-                if not identity.serial_number:
-                    return self.async_abort(reason="no_serial_number")
-                await self.async_set_unique_id(identity.serial_number)
-                self._abort_if_unique_id_configured()
-                return self.async_create_entry(
-                    title=identity.name or DEFAULT_NAME, data=user_input
-                )
+        if (
+            user_input is not None
+            and (identity := await self._async_probe(user_input, errors)) is not None
+        ):
+            if not identity.serial_number:
+                return self.async_abort(reason="no_serial_number")
+            await self.async_set_unique_id(identity.serial_number)
+            self._abort_if_unique_id_configured()
+            return self.async_create_entry(
+                title=identity.name or DEFAULT_NAME, data=user_input
+            )
 
         return self.async_show_form(
             step_id="user", data_schema=STEP_USER_DATA_SCHEMA, errors=errors
         )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Handle reconfiguration of an Alfen station."""
+        errors: dict[str, str] = {}
+        reconfigure_entry = self._get_reconfigure_entry()
+        if (
+            user_input is not None
+            and (identity := await self._async_probe(user_input, errors)) is not None
+        ):
+            await self.async_set_unique_id(identity.serial_number)
+            self._abort_if_unique_id_mismatch(reason="different_station")
+            return self.async_update_reload_and_abort(
+                reconfigure_entry, data_updates=user_input
+            )
+
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=self.add_suggested_values_to_schema(
+                STEP_USER_DATA_SCHEMA, user_input or reconfigure_entry.data
+            ),
+            errors=errors,
+        )
+
+    async def _async_probe(
+        self, user_input: dict[str, Any], errors: dict[str, str]
+    ) -> StationIdentity | None:
+        """Read the station's identity, or record why that failed."""
+        try:
+            return await _async_identify(self.hass, user_input)
+        except ModbusError, HomeAssistantError:
+            errors["base"] = "cannot_connect"
+        except Exception:
+            _LOGGER.exception("Unexpected exception")
+            errors["base"] = "unknown"
+        return None
 
     @override
     async def async_step_zeroconf(

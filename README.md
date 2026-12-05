@@ -89,6 +89,9 @@ once. Home Assistant also discovers Alfen stations on your network
 through mDNS, but only once a station answers over Modbus, so make the
 station settings first.
 
+To change the host later, choose **Reconfigure** on the integration
+entry. It only accepts the same station, checked by its serial number.
+
 ## Entities
 
 The integration adds one device for the station, with its manufacturer,
@@ -232,8 +235,8 @@ The integration polls the station every 10 seconds.
 ## Known limitations
 
 - When the station gets a new IP address, Home Assistant updates it when
-  it discovers the station again. If it isn't discovered, remove the
-  integration and add it again with the new host.
+  it discovers the station again. If it isn't discovered, choose
+  **Reconfigure** on the integration entry and enter the new host.
 
 ## Troubleshooting
 
@@ -269,8 +272,9 @@ You can always add the station by its host instead.
 
 The station at the configured address has a different serial number
 than the one that was added, for example after it was replaced or its IP
-address went to another station. Remove the integration entry and add
-the station again.
+address went to another station. If your station moved to another
+address, choose **Reconfigure** and enter its new host. If it was
+replaced, remove the integration entry and add the new station.
 
 ### Reporting an issue
 
