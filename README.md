@@ -41,17 +41,19 @@ from Alfen):
 | Active Load Balancing | On | Everything |
 | Data Source | Energy Management System | Everything |
 | Protocol Selection | Modbus TCP/IP | Everything |
-| Allow reading | On (off by default) | Everything |
-| Allow writing maximum currents | On (off by default) | Max current numbers |
-| Enable sockets | On | Socket max current |
 | Allow single-/multiphase charging | On | Charging phases |
-| Enable Smart Charging Network | On | Smart Charging Network max currents |
-| Validity time | Leave at 60 s, or keep it well over 20 s | Max current numbers |
+| Validity time (TCP/IP EMS) | Leave at 60 s, or keep it well over 20 s | Max current numbers |
 
-With only the first five set, the integration reads everything and the
-station refuses the max current numbers. Only turn on the max current
-settings if Home Assistant will keep a max current set: a station that
-waits for one that never arrives charges at its safe current.
+Firmware 7.4.6 has no separate settings to allow reading or writing: with
+Energy Management System as the data source, the station answers reads
+and accepts max currents. Alfen's register guide and older firmware also
+name **Allow reading**, **Allow writing maximum currents**, **Enable
+sockets** and **Enable Smart Charging Network**; turn those on if your
+station has them.
+
+With Energy Management System as the data source, the station charges at
+its safe current whenever no max current is held, for example while
+Home Assistant is not running.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -236,7 +238,7 @@ The integration polls the station every 10 seconds.
 - The Active Load Balancing license is unlocked, and Active Load
   Balancing is on with Energy Management System as its data source.
   Without these the station accepts no Modbus TCP connections at all.
-- **Allow reading** is on.
+- On firmware that has it, **Allow reading** is on.
 - The host is correct.
 - No more than one other system reads the station over Modbus.
 
@@ -252,8 +254,11 @@ You can always add the station by its host instead.
 
 ### Setting a max current fails
 
-- **Allow writing maximum currents** is on, and **Enable sockets** (or
-  **Enable Smart Charging Network** for the network's phases) is on.
+- Active Load Balancing uses Energy Management System as its data
+  source; the station only takes max currents in that mode.
+- On firmware that has them, **Allow writing maximum currents** and
+  **Enable sockets** (or **Enable Smart Charging Network** for the
+  network's phases) are on.
 - The max current is 0 A or at least 6 A.
 
 ### A different charging station now answers at this address
@@ -266,9 +271,9 @@ the station again.
 ## Removing the integration
 
 Remove it from **Settings > Devices & services** like any other
-integration. Afterwards you can turn off **Allow reading** and **Allow
-writing maximum currents** in ACE Service Installer, and Active Load
-Balancing too if you only turned it on for this integration.
+integration. Afterwards you can set the Active Load Balancing data
+source in ACE Service Installer back to what it was, or turn Active Load
+Balancing off if you only turned it on for this integration.
 
 ## Development
 
