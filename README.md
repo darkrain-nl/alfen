@@ -65,8 +65,8 @@ itself.
 Install Alfen from the Home Assistant Marketplace:
 
 1. [Open Alfen in your Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=darkrain-nl&repository=alfen&category=integration).
-   Alfen is not in the Marketplace catalog yet, so this adds it as a
-   custom repository, which needs GitHub connected to the Marketplace.
+   Alfen is a custom repository, not a catalog entry, so adding it
+   needs GitHub connected to the Marketplace.
 2. Select **Install**.
 3. Set it up from the step the Marketplace offers, or add the
    integration from **Settings > Devices & services**.
