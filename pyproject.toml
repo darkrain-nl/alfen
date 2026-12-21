@@ -19,6 +19,8 @@ dev = [
 
 [tool.uv]
 package = false
+# Home Assistant's own pin, which its wheel does not declare.
+constraint-dependencies = ["habluetooth==7.2.1"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
