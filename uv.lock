@@ -6,9 +6,6 @@ resolution-markers = [
     "python_full_version < '3.15'",
 ]
 
-[manifest]
-constraints = [{ name = "habluetooth", specifier = "==7.2.1" }]
-
 [[package]]
 name = "acme"
 version = "5.7.0"
@@ -57,6 +54,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ce/f4/eec0465c2f67b2664688d0240b3212d5196fd89e741df67ddb81f8d35658/aiohappyeyeballs-2.7.1.tar.gz", hash = "sha256:065665c041c42a5938ed220bdcd7230f22527fbec085e1853d2402c8a3615d9d", size = 24757, upload-time = "2026-07-01T17:11:55.501Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl", hash = "sha256:9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472", size = 15038, upload-time = "2026-07-01T17:11:54.055Z" },
+]
+
+[[package]]
+name = "aiohasupervisor"
+version = "0.11.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aiohttp" },
+    { name = "mashumaro" },
+    { name = "orjson" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8b/8c/9bf8847aa67e08fc89a570abf19895eac89d2bb66ac47924ba7526caf33b/aiohasupervisor-0.11.0.tar.gz", hash = "sha256:e53651e335c2a016aef53b633958415ecc60861b0a1464a756d20c891fa398f3", size = 75426, upload-time = "2026-11-10T18:34:03.117Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f9/da/6f2e383e39b4c7166a3a42fe76209dc44f9e885f31bb167815647293ebce/aiohasupervisor-0.11.0-py3-none-any.whl", hash = "sha256:7afdfe309f3a1204aee450160845dc79cbc145ad40a976c76b153adf60e00b44", size = 56242, upload-time = "2026-11-10T18:34:01.42Z" },
 ]
 
 [[package]]
@@ -219,6 +230,18 @@ wheels = [
 ]
 
 [[package]]
+name = "aiousbwatcher"
+version = "1.1.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "asyncinotify" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/3a/fc/b358b2ed4115d0c93f44e737191517bc0973f9d101ad20f03f5b6cf77e17/aiousbwatcher-1.1.2.tar.gz", hash = "sha256:908919fed3b5d6b5b0a26f7aea82a5f45c6a6205789dcb39348abc34a4f06ebe", size = 6726, upload-time = "2026-04-21T06:59:13.222Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ee/b3/cff0d63850c759a12924cadaa99ce93df53f997d6a19acf8162139bce071/aiousbwatcher-1.1.2-py3-none-any.whl", hash = "sha256:66399f3e5e65271722a20df19add1a0731875560a1108be1fd632096a20a84cf", size = 5052, upload-time = "2026-04-21T06:59:11.71Z" },
+]
+
+[[package]]
 name = "aiozoneinfo"
 version = "0.2.3"
 source = { registry = "https://pypi.org/simple" }
@@ -242,7 +265,7 @@ dev = [
     { name = "mypy" },
     { name = "pymodbus" },
     { name = "pytest-cov" },
-    { name = "pytest-homeassistant" },
+    { name = "pytest-homeassistant", extra = ["bluetooth"] },
     { name = "ruff" },
     { name = "tmodbus" },
 ]
@@ -256,7 +279,7 @@ dev = [
     { name = "mypy", specifier = ">=1.11" },
     { name = "pymodbus", specifier = "==3.13.1" },
     { name = "pytest-cov", specifier = ">=5" },
-    { name = "pytest-homeassistant", specifier = "==2026.12.3" },
+    { name = "pytest-homeassistant", extras = ["bluetooth"], specifier = "==2026.12.3" },
     { name = "ruff", specifier = ">=0.6" },
     { name = "tmodbus", specifier = "==1.1.0" },
 ]
@@ -395,6 +418,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/56/79/732a581e3ceb09f938d33ad8ab3419856181d95bb621aa2441a10f281e10/async_interrupt-1.2.2.tar.gz", hash = "sha256:be4331a029b8625777905376a6dc1370984c8c810f30b79703f3ee039d262bf7", size = 8484, upload-time = "2025-02-22T17:15:04.073Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5a/77/060b972fa7819fa9eea9a70acf8c7c0c58341a1e300ee5ccb063e757a4a7/async_interrupt-1.2.2-py3-none-any.whl", hash = "sha256:0a8deb884acfb5fe55188a693ae8a4381bbbd2cb6e670dac83869489513eec2c", size = 8907, upload-time = "2025-02-22T17:15:01.971Z" },
+]
+
+[[package]]
+name = "asyncinotify"
+version = "4.4.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/90/f04f0a0c2001e43b3b5199ef6c63c117e43e80cdbaab3037b24c57feeef5/asyncinotify-4.4.4.tar.gz", hash = "sha256:a8afc92bec6666807ca50524156fca22655325cba6e2b51d842b8ec0d399c708", size = 20868, upload-time = "2026-04-13T20:32:27.416Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/41/31/0ac34c340f517a06cf944c2b4a518c53addf5663df7c704ee711b5e5c662/asyncinotify-4.4.4-py3-none-any.whl", hash = "sha256:9f4236249d78af4451eb689d0c1ed1f52ab5d44a22c7dd699f3dd34f2c3e01f4", size = 20225, upload-time = "2026-04-13T20:32:26.184Z" },
 ]
 
 [[package]]
@@ -580,7 +612,7 @@ wheels = [
 
 [[package]]
 name = "bluetooth-auto-recovery"
-version = "1.7.2"
+version = "1.6.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bluetooth-adapters" },
@@ -588,9 +620,9 @@ dependencies = [
     { name = "pyric" },
     { name = "usb-devices" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/9c/fa52e7bc161f7888eb1edbedb951e0a3c35853308b4ec8d1ddac85f98682/bluetooth_auto_recovery-1.7.2.tar.gz", hash = "sha256:0f889894d72a9df8ee9a9397b5b501021fc8276526b5eed9c4f37b245c1e8846", size = 17995, upload-time = "2026-12-13T23:01:06.388Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/08/4e/14070e4e938069ef96fd1bfb949ea257ce7d807920f43b945bebde46c458/bluetooth_auto_recovery-1.6.4.tar.gz", hash = "sha256:c69a9f3b5e00239ab005d808aa5e7afa3c36a82f86e9531b6c7682bde1bc3ecc", size = 14827, upload-time = "2026-05-25T02:37:03.076Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/58/7c/9c3bdf257072c73f82c31e8b92bc8b47137d8174d55179bac1b2ca37a273/bluetooth_auto_recovery-1.7.2-py3-none-any.whl", hash = "sha256:f9ee4b4f9fe81dc852cee76e5db3c1c119475ec66ced6ee107c687a974f41ab0", size = 16721, upload-time = "2026-12-13T23:01:05.147Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/89/0dc9270c3c8640ea74fb35eef20e00c5fbdf929b4aeb6797cfa3e2f29750/bluetooth_auto_recovery-1.6.4-py3-none-any.whl", hash = "sha256:39485c41e17a2d4887c1fbf04b4e2fd37f0f3c7898db388753e026ca3addf055", size = 13471, upload-time = "2026-05-25T02:37:01.788Z" },
 ]
 
 [[package]]
@@ -2449,6 +2481,17 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/d7/64/0a1fa208169da933d9ca64a7baa9d93387bc7ae43ef7181989662e5c8998/pytest_homeassistant-2026.12.3.tar.gz", hash = "sha256:a3d8e6380257f73114ea736d954a0f4527676b66ad74ade1ef20a72f33ac20e6", size = 133363, upload-time = "2026-12-19T21:46:51.394Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/dd/db/5560eda8aba07700ddd950ec29928e3a5fe73ab1630e73e2d52ea79744d2/pytest_homeassistant-2026.12.3-py3-none-any.whl", hash = "sha256:2517e94dfaecb260f5fae987b70541191697b8b7851c337e674408351ea6b70b", size = 182017, upload-time = "2026-12-19T21:46:41.103Z" },
+]
+
+[package.optional-dependencies]
+bluetooth = [
+    { name = "aiohasupervisor" },
+    { name = "aiousbwatcher" },
+    { name = "bluetooth-adapters" },
+    { name = "bluetooth-auto-recovery" },
+    { name = "bluetooth-data-tools" },
+    { name = "habluetooth" },
+    { name = "serialx" },
 ]
 
 [[package]]

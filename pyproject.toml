@@ -12,15 +12,13 @@ dev = [
     "mypy>=1.11",
     "pytest-cov>=5",
     "pymodbus==3.13.1",
-    "pytest-homeassistant==2026.12.3",
+    "pytest-homeassistant[bluetooth]==2026.12.3",
     "ruff>=0.6",
     "tmodbus==1.1.0",
 ]
 
 [tool.uv]
 package = false
-# Home Assistant's own pin, which its wheel does not declare.
-constraint-dependencies = ["habluetooth==7.2.1"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
